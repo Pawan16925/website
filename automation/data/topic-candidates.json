@@ -1,25 +1,8 @@
 {
-  "generated_at": "2026-12-08T11:35:35.757113+00:00",
+  "generated_at": "2026-12-08T23:00:08.351938+00:00",
   "strategy": "US-first demand + relevance + freshness + search-intent opportunity",
   "trend_input_count": 10,
   "search_console_input_count": 0,
-  "shortlisted_count": 1,
-  "topics": [
-    {
-      "title": "gta 6 update",
-      "score": 41,
-      "relevance_score": 13,
-      "demand_score": 0,
-      "freshness_score": 20,
-      "intent": "update",
-      "matched_keywords": [
-        "update"
-      ],
-      "source": "Google Trends",
-      "source_url": "https://trends.google.com/trending/rss?geo=US",
-      "approx_traffic": "500+",
-      "published": "Tue, 8 Dec 2026 02:40:00 -0800",
-      "geo": "US"
-    }
-  ]
+  "shortlisted_count": 0,
+  "topics": []
 }
