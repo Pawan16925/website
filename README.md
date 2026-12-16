@@ -2,6 +2,8 @@
 
 Static HTML, self-hosted CSS/JS and optimized original imagery; no dependency installation or build command is required. The publish directory is the repository root.
 
+Design v2 (December 2026): premium light theme with dark hero/footer bands, shared design system in `assets/site.css`, scroll-reveal animations and a fully responsive layout (mobile-first, hamburger navigation). All pages share the same header/footer with the official StaxTech logo; catalog & data operations is the lead service. Content honesty rules are unchanged: no fabricated clients, testimonials or stats; demonstration projects remain labeled as fictional.
+
 ## Preview
 
 `python3 -m http.server 8000` from the repository root, then browse `http://localhost:8000`.
@@ -16,4 +18,4 @@ Canonical domain: `https://staxtech.in/`. Indexable pages are in `sitemap.xml`; 
 
 ## Media and policy notes
 
-The logo is original SVG artwork. The workspace photograph is AI-generated illustrative imagery, not an image of actual personnel or premises; responsive WebP versions are self-hosted. Demo figures are synthetic and explicitly labeled. Self-hosted Inter font subsets are distributed under the SIL Open Font License; see `assets/OFL.txt`. The privacy policy and terms describe the intended website setup and are initial drafts; confirm actual hosting/form practices and applicable requirements with an appropriate professional before relying on them. No founder details, fabricated client claims, real client records or verified performance claims appear on the pages.
+The official StaxTech logo is self-hosted as vector SVG artwork traced from the official logo (`assets/logo.svg`, `assets/logo-white.svg`, and S-mark `assets/favicon.svg`). The workspace photograph is AI-generated illustrative imagery, not an image of actual personnel or premises; responsive WebP versions are self-hosted. Demo figures are synthetic and explicitly labeled. Self-hosted Inter font subsets are distributed under the SIL Open Font License; see `assets/OFL.txt`. The privacy policy and terms describe the intended website setup and are initial drafts; confirm actual hosting/form practices and applicable requirements with an appropriate professional before relying on them. No founder details, fabricated client claims, real client records or verified performance claims appear on the pages.
