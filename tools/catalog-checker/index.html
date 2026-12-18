@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Catalog Checker: Find Listing Errors in Your Product CSV | StaxTech</title>
+<meta name="description" content="Free online tool: paste or upload your product catalog CSV and instantly find missing fields, duplicate SKUs, title and price errors. Runs in your browser, no upload.">
+<link rel="canonical" href="https://www.staxtech.in/tools/catalog-checker/"><meta name="robots" content="index, follow"><meta name="theme-color" content="#071224">
+<meta property="og:type" content="website"><meta property="og:site_name" content="StaxTech">
+<meta property="og:title" content="Free Catalog Checker: Find Listing Errors in Your Product CSV | StaxTech"><meta property="og:description" content="Free online tool: paste or upload your product catalog CSV and instantly find missing fields, duplicate SKUs, title and price errors. Runs in your browser, no upload.">
+<meta property="og:url" content="https://www.staxtech.in/tools/catalog-checker/"><meta property="og:image" content="https://www.staxtech.in/assets/logo.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Free Catalog Checker: Find Listing Errors in Your Product CSV | StaxTech"><meta name="twitter:description" content="Free online tool: paste or upload your product catalog CSV and instantly find missing fields, duplicate SKUs, title and price errors. Runs in your browser, no upload.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9005733002223091" crossorigin="anonymous"></script>
+
+<script src="/assets/site.js?v=2" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span class="scope">India-based operations · Serving businesses worldwide</span><a class="contact-inline" href="mailto:info@staxtech.in"><span>info@staxtech.in</span></a></div></div>
+<header class="site-header"><div class="wrap navrow">
+<a class="brand" href="/" aria-label="StaxTech home"><img class="brand-logo" src="/assets/logo.svg" width="970" height="280" alt="StaxTech"></a>
+<button class="menu-toggle" data-menu type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<nav id="site-nav" class="navlinks" aria-label="Primary navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/tools/catalog-checker/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/work/">Demonstrations</a><a href="/contact/">Contact</a></nav>
+<a class="btn primary desktop-cta" href="/contact/">Discuss a project</a>
+</div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span aria-current="page">Catalog checker</span></nav>
+<p class="eyebrow">Free tool</p><h1>Free catalog checker: find listing errors before the marketplace does</h1><p class="lead">Paste or upload your product CSV. Get a health score and a downloadable exception report in seconds — privately, in your browser.</p>
+</div></section>
+<section class="section"><div class="wrap"><article class="prose">
+
+<p>Listing errors are the silent killer of marketplace sales: a missing brand, a duplicate SKU, a zero price or a broken image URL can suppress a listing or hide it from filtered search. This free catalog checker scans your product CSV in seconds and reports the problems, with severity, before your marketplace does.</p>
+
+<style>
+.toolbox{background:#0b1b33;border:1px solid #1e3a5f;border-radius:14px;padding:20px;margin:24px 0;color:#e8f0fa}
+.toolbox textarea{width:100%;min-height:150px;border-radius:10px;border:1px solid #2b4a73;background:#071224;color:#e8f0fa;padding:12px;font-family:monospace;font-size:13px;box-sizing:border-box}
+.toolbox .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.toolbox button{background:#0ea5a4;color:#04211f;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
+.toolbox button.alt{background:#16345c;color:#e8f0fa}
+.toolbox input[type=file]{color:#cfe0f2}
+#report{margin-top:16px}
+.score{font-size:42px;font-weight:800}
+table.err{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+table.err td,table.err th{border-bottom:1px solid #1e3a5f;padding:8px;text-align:left;vertical-align:top}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.high{background:#7f1d1d;color:#fecaca}.med{background:#713f12;color:#fde68a}.low{background:#14532d;color:#bbf7d0}
+</style>
+<div class="toolbox">
+<label for="csv"><strong>Paste your product CSV</strong> (first row = column names like sku, title, price, brand, category, image)</label>
+<textarea id="csv" placeholder="sku,title,price,brand,category,image_url&#10;SKU1,Blue Cotton Kurti for Women Size M,499,BrandX,Kurtis,https://example.com/1.jpg"></textarea>
+<div class="row">
+<input type="file" id="file" accept=".csv,text/csv">
+<button id="check" type="button">Check my catalog</button>
+<button id="sample" type="button" class="alt">Try sample data</button>
+<button id="download" type="button" class="alt" style="display:none">Download error report (CSV)</button>
+</div>
+<p style="font-size:13px;opacity:.85">Private by design: the check runs entirely in your browser. Nothing is uploaded to any server.</p>
+<div id="report" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+var lastReport=[];
+function parseCSV(t){
+  var rows=[],row=[],cur='',q=false;
+  for(var i=0;i<t.length;i++){var c=t[i];
+    if(q){ if(c=='"'){ if(t[i+1]=='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c=='"') q=true;
+    else if(c==','){row.push(cur);cur='';}
+    else if(c=='\n'||c=='\r'){ if(c=='\r'&&t[i+1]=='\n')i++; row.push(cur);cur=''; if(row.join('').trim()!=='')rows.push(row); row=[]; }
+    else cur+=c;
+  }
+  row.push(cur); if(row.join('').trim()!=='')rows.push(row);
+  return rows;
+}
+function findCol(h,names){for(var i=0;i<h.length;i++){var x=h[i].toLowerCase().replace(/[^a-z]/g,'');for(var j=0;j<names.length;j++)if(x.indexOf(names[j])>-1)return i;}return -1;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+document.getElementById('file').addEventListener('change',function(e){
+  var f=e.target.files[0]; if(!f)return;
+  var r=new FileReader(); r.onload=function(){document.getElementById('csv').value=r.result;}; r.readAsText(f);
+});
+document.getElementById('sample').addEventListener('click',function(){
+  document.getElementById('csv').value=[
+  'sku,title,price,brand,category,image_url',
+  'KUR101,Blue Cotton Kurti for Women Size M,499,BrandX,Kurtis,https://example.com/k1.jpg',
+  'KUR101,Blue Cotton Kurti for Women Size M,499,BrandX,Kurtis,https://example.com/k1.jpg',
+  'SHO202,Shoes,abc,,Shoes,',
+  'WAT303,Smart Watch with Heart Rate Monitor Sleep Tracking Bluetooth Calling Water Resistant Fitness Tracker for Men and Women Long Battery Life,1999,BrandY,Watches,https://example.com/w1.jpg',
+  ',Winter Jacket,0,BrandZ,,not-a-url'
+  ].join('\n');
+});
+document.getElementById('check').addEventListener('click',function(){
+  var t=document.getElementById('csv').value.trim();
+  var out=document.getElementById('report');
+  if(!t){out.innerHTML='<p>Paste CSV data first, or try the sample.</p>';return;}
+  var rows=parseCSV(t);
+  if(rows.length<2){out.innerHTML='<p>Need a header row plus at least one product row.</p>';return;}
+  var h=rows[0].map(function(x){return x.trim();});
+  var cSku=findCol(h,['sku','seller','itemid','productid','asin']);
+  var cTitle=findCol(h,['title','name','product']);
+  var cPrice=findCol(h,['price','mrp','amount']);
+  var cBrand=findCol(h,['brand','manufacturer']);
+  var cCat=findCol(h,['category','type','browse']);
+  var cImg=findCol(h,['image','photo','picture']);
+  var errs=[]; var seenSku={},seenTitle={};
+  function add(r,sku,sev,issue){errs.push({row:r,sku:sku,severity:sev,issue:issue});}
+  for(var i=1;i<rows.length;i++){
+    var r=rows[i], sku=cSku>-1?(r[cSku]||'').trim():'';
+    var label=sku||('(row '+(i+1)+')');
+    if(cSku>-1){
+      if(!sku)add(i+1,label,'High','Missing SKU');
+      else if(seenSku[sku])add(i+1,label,'High','Duplicate SKU (also row '+seenSku[sku]+')');
+      else seenSku[sku]=i+1;
+    }
+    if(cTitle>-1){
+      var title=(r[cTitle]||'').trim();
+      if(!title)add(i+1,label,'High','Missing title');
+      else{
+        if(title.length<25)add(i+1,label,'Medium','Title too short ('+title.length+' chars) — add brand, material, size');
+        if(title.length>200)add(i+1,label,'Medium','Title too long ('+title.length+' chars) — marketplaces may truncate or suppress');
+        if(title===title.toUpperCase()&&title.length>10)add(i+1,label,'Low','Title in ALL CAPS');
+        var key=title.toLowerCase();
+        if(seenTitle[key])add(i+1,label,'Medium','Duplicate title (also row '+seenTitle[key]+')');
+        else seenTitle[key]=i+1;
+      }
+    }
+    if(cPrice>-1){
+      var p=(r[cPrice]||'').trim().replace(/[^0-9.\-]/g,'');
+      if(!p)add(i+1,label,'High','Missing price');
+      else if(isNaN(parseFloat(p)))add(i+1,label,'High','Price is not a number');
+      else if(parseFloat(p)<=0)add(i+1,label,'High','Price is zero or negative');
+    }
+    if(cBrand>-1&&!(r[cBrand]||'').trim())add(i+1,label,'Medium','Missing brand');
+    if(cCat>-1&&!(r[cCat]||'').trim())add(i+1,label,'Medium','Missing category');
+    if(cImg>-1){
+      var img=(r[cImg]||'').trim();
+      if(!img)add(i+1,label,'High','Missing image URL');
+      else if(!/^https?:\/\//i.test(img))add(i+1,label,'Medium','Image value is not a valid URL');
+    }
+    for(var j=0;j<h.length;j++){
+      if(!(r[j]||'').trim()&&[cSku,cTitle,cPrice,cBrand,cCat,cImg].indexOf(j)===-1)
+        add(i+1,label,'Low','Empty field: '+h[j]);
+    }
+  }
+  lastReport=errs;
+  var total=rows.length-1;
+  var badRows={}; errs.forEach(function(e){badRows[e.row]=1;});
+  var clean=total-Object.keys(badRows).length;
+  var score=total?Math.round(clean/total*100):0;
+  var html='<div class="score">'+score+'/100</div><p>Catalog health score — '+clean+' of '+total+' listings clean, '+errs.length+' issue(s) found.</p>';
+  if(errs.length){
+    html+='<table class="err"><tr><th>Row</th><th>SKU</th><th>Severity</th><th>Issue</th></tr>';
+    errs.slice(0,200).forEach(function(e){
+      var cls=e.severity=='High'?'high':(e.severity=='Medium'?'med':'low');
+      html+='<tr><td>'+e.row+'</td><td>'+esc(e.sku)+'</td><td><span class="badge '+cls+'">'+e.severity+'</span></td><td>'+esc(e.issue)+'</td></tr>';
+    });
+    html+='</table>';
+    if(errs.length>200)html+='<p>Showing first 200 issues. Download the full report below.</p>';
+    html+='<p>Want a human to check titles, attributes and images too? <a href="/contact/">Get a free audit of 20 listings</a>.</p>';
+  } else {
+    html+='<p>No issues found in the fields checked. A human audit also checks attribute accuracy, variation structure and image quality — <a href="/contact/">ask for the free 20-listing audit</a>.</p>';
+  }
+  out.innerHTML=html;
+  document.getElementById('download').style.display=errs.length?'':'none';
+});
+document.getElementById('download').addEventListener('click',function(){
+  var lines=['row,sku,severity,issue'];
+  lastReport.forEach(function(e){lines.push([e.row,'"'+String(e.sku).replace(/"/g,'""')+'"',e.severity,'"'+e.issue.replace(/"/g,'""')+'"'].join(','));});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));
+  a.download='catalog-error-report.csv'; a.click();
+});
+})();
+</script>
+
+<h2>What the checker looks for</h2>
+<ul>
+<li><strong>Missing or duplicate SKUs</strong> — duplicates split reviews and confuse inventory.</li>
+<li><strong>Title problems</strong> — missing, too short to rank, too long for marketplace limits, ALL CAPS, or duplicated across products.</li>
+<li><strong>Price errors</strong> — missing, non-numeric, zero or negative prices that trigger pricing-health deactivation.</li>
+<li><strong>Missing brand or category</strong> — required attributes that keep listings out of filtered search.</li>
+<li><strong>Image problems</strong> — missing image URLs or values that are not valid URLs.</li>
+<li><strong>Empty fields</strong> anywhere else in your sheet.</li>
+</ul>
+<h2>How to use it</h2>
+<p>Export your catalog from Amazon Seller Central, Flipkart, Meesho, Shopify or your own spreadsheet as CSV. Paste the contents above or upload the file, then press <strong>Check my catalog</strong>. You get a health score out of 100 and an exception report you can download as CSV and work through row by row. Your data never leaves your browser — the tool is plain JavaScript with no server upload, which makes it safe for real catalog files.</p>
+<h2>What a tool cannot check</h2>
+<p>Automated checks catch empty and malformed fields. They cannot tell whether a size chart is wrong, a variation family is broken, an image shows the wrong colour, or a title targets the wrong search terms. That judgement is what our <a href="/services/ecommerce-operations/">catalog operations audit</a> adds: a human exception report with severity and a suggested fix for every issue. Start with a <a href="/contact/">free audit of 20 listings</a>, and read our <a href="/blog/amazon-listing-errors-fix/">Amazon listing errors checklist</a> and <a href="/blog/product-catalog-management-guide/">catalog management guide</a> to keep the whole catalog clean.</p>
+</article></div></section>
+<section class="section tight"><div class="wrap"><div class="cta reveal">
+<div><h2>Need a hand with your catalog or data?</h2><p>StaxTech is a founder-led operations business in India. Start with a free audit of 20 listings, then a small paid pilot if it helps.</p></div>
+<div class="actions"><a class="btn primary" href="/contact/">Start a paid pilot</a></div>
+</div></div></section>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand footer-brand" href="/" aria-label="StaxTech home"><img class="brand-logo" src="/assets/logo-white.svg" width="970" height="280" alt="StaxTech"></a>
+<p class="footer-about">Founder-led, process-driven back-office outsourcing for global businesses. Small paid pilots, clear deliverables and responsible operational support.</p>
+<a href="mailto:info@staxtech.in" class="footer-email">info@staxtech.in</a></div>
+<div><h3>Services</h3><div class="footer-links"><a href="/services/ecommerce-operations/">E-commerce operations</a><a href="/services/data-processing/">Data processing</a><a href="/services/ticketing-operations/">Ticketing operations</a><a href="/services/bpo-subcontracting/">BPO subcontracting</a><a href="/services/ai-data-operations/">AI data operations</a><a href="/services/logistics-back-office/">Logistics back-office</a></div></div>
+<div><h3>Company</h3><div class="footer-links"><a href="/about/">About StaxTech</a><a href="/tools/catalog-checker/">Free catalog checker</a><a href="/blog/">Blog</a><a href="/work/">Demonstration projects</a><a href="/contact/">Contact us</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></div></div>
+<div class="footer-contact"><h3>Get started</h3><p>Start with one measurable workflow and a scoped paid pilot. Agree the scope and rate before any processing begins.</p><span class="reg">MSME (Udyam) registered · India</span></div>
+</div>
+<div class="footer-bottom"><span>© <span data-year>2026</span> StaxTech. All rights reserved.</span>
+<div><span>Business operations · Worldwide</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div>
+</div></footer>
+</body></html>
