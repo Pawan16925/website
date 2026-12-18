@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meesho Profit Calculator: Profit, Margin & Break-Even Price | StaxTech</title>
+<meta name="description" content="Free Meesho profit calculator for sellers: enter selling price, product cost, shipping, commission and penalties to get profit per order, margin % and break-even price.">
+<link rel="canonical" href="https://www.staxtech.in/tools/meesho-profit-calculator/"><meta name="robots" content="index, follow"><meta name="theme-color" content="#071224">
+<meta property="og:type" content="website"><meta property="og:site_name" content="StaxTech">
+<meta property="og:title" content="Meesho Profit Calculator: Profit, Margin & Break-Even Price | StaxTech"><meta property="og:description" content="Free Meesho profit calculator for sellers: enter selling price, product cost, shipping, commission and penalties to get profit per order, margin % and break-even price.">
+<meta property="og:url" content="https://www.staxtech.in/tools/meesho-profit-calculator/"><meta property="og:image" content="https://www.staxtech.in/assets/logo.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Meesho Profit Calculator: Profit, Margin & Break-Even Price | StaxTech"><meta name="twitter:description" content="Free Meesho profit calculator for sellers: enter selling price, product cost, shipping, commission and penalties to get profit per order, margin % and break-even price.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9005733002223091" crossorigin="anonymous"></script>
+<script src="/assets/site.js?v=2" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span class="scope">India-based operations · Serving businesses worldwide</span><a class="contact-inline" href="mailto:info@staxtech.in"><span>info@staxtech.in</span></a></div></div>
+<header class="site-header"><div class="wrap navrow">
+<a class="brand" href="/" aria-label="StaxTech home"><img class="brand-logo" src="/assets/logo.svg" width="970" height="280" alt="StaxTech"></a>
+<button class="menu-toggle" data-menu type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<nav id="site-nav" class="navlinks" aria-label="Primary navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/tools/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/work/">Demonstrations</a><a href="/contact/">Contact</a></nav>
+<a class="btn primary desktop-cta" href="/contact/">Discuss a project</a>
+</div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span aria-current="page">Meesho profit calculator</span></nav>
+<p class="eyebrow">Free tool</p><h1>Meesho profit calculator: know your real margin before you list</h1><p class="lead">Enter price, cost, shipping and fees — get profit per order, margin percentage and break-even selling price instantly.</p>
+</div></section>
+<section class="section"><div class="wrap"><article class="prose">
+
+<p>Meesho sellers lose money quietly: the selling price looks fine, but shipping, return charges and penalties eat the margin. This free Meesho profit calculator shows your real profit per order, margin percentage and the break-even selling price before you list — so you price with numbers, not guesswork.</p>
+<style>
+.toolbox{background:#0b1b33;border:1px solid #1e3a5f;border-radius:14px;padding:20px;margin:24px 0;color:#e8f0fa}
+.toolbox .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.toolbox label{display:block;font-size:14px;font-weight:600}
+.toolbox input{width:100%;margin-top:6px;border-radius:10px;border:1px solid #2b4a73;background:#071224;color:#e8f0fa;padding:11px;box-sizing:border-box;font-size:16px}
+.toolbox button{background:#0ea5a4;color:#04211f;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer;margin-top:16px}
+#result{margin-top:18px;font-size:16px;line-height:1.7}
+#result .big{font-size:34px;font-weight:800}
+.pos{color:#4ade80}.neg{color:#f87171}
+table.err{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+table.err td{border-bottom:1px solid #1e3a5f;padding:8px}
+</style>
+<div class="toolbox">
+<div class="grid">
+<label>Selling price (₹)<input id="price" type="number" min="0" step="any" value="499"></label>
+<label>Product cost (₹)<input id="cost" type="number" min="0" step="any" value="220"></label>
+<label>Shipping charge (₹)<input id="ship" type="number" min="0" step="any" value="70"></label>
+<label>Commission / fees (%)<input id="comm" type="number" min="0" step="any" value="0"></label>
+<label>Return / penalty cost per order (₹)<input id="pen" type="number" min="0" step="any" value="30"></label>
+<label>Packaging + other cost (₹)<input id="other" type="number" min="0" step="any" value="20"></label>
+<label>Orders per month<input id="orders" type="number" min="0" step="1" value="100"></label>
+</div>
+<button id="calc" type="button">Calculate profit</button>
+<p style="font-size:13px;opacity:.85">Runs entirely in your browser. Meesho charges vary by category and change over time — enter the shipping and fee figures from your own Supplier Panel payment sheet for an exact result.</p>
+<div id="result" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)?0:x;}
+function fmt(n){return '₹'+n.toFixed(2);}
+function calc(){
+ var price=v('price'),cost=v('cost'),ship=v('ship'),comm=v('comm'),pen=v('pen'),other=v('other'),orders=v('orders');
+ var fee=price*comm/100;
+ var profit=price-cost-ship-fee-pen-other;
+ var margin=price>0?profit/price*100:0;
+ var fixed=cost+ship+pen+other;
+ var be=comm<100?fixed/(1-comm/100):0;
+ var cls=profit>=0?'pos':'neg';
+ var html='<div class="big '+cls+'">'+fmt(profit)+' profit per order</div>';
+ html+='<table class="err">';
+ html+='<tr><td>Margin on selling price</td><td><strong>'+margin.toFixed(1)+'%</strong></td></tr>';
+ html+='<tr><td>Commission / fees deducted</td><td>'+fmt(fee)+'</td></tr>';
+ html+='<tr><td>Total cost per order</td><td>'+fmt(cost+ship+fee+pen+other)+'</td></tr>';
+ html+='<tr><td>Break-even selling price</td><td><strong>'+fmt(be)+'</strong> (below this you lose money)</td></tr>';
+ if(orders>0)html+='<tr><td>Estimated monthly profit ('+orders+' orders)</td><td><strong>'+fmt(profit*orders)+'</strong></td></tr>';
+ html+='</table>';
+ if(profit<0)html+='<p class="neg"><strong>Warning:</strong> at this price every order loses money. Raise the price above '+fmt(be)+' or cut costs before listing.</p>';
+ else if(margin<10)html+='<p><strong>Thin margin:</strong> under 10% leaves little room for returns and penalties. Consider a higher price or lower product cost.</p>';
+ document.getElementById('result').innerHTML=html;
+}
+document.getElementById('calc').addEventListener('click',calc);
+['price','cost','ship','comm','pen','other','orders'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+calc();
+})();
+</script>
+<h2>How Meesho profit really works</h2>
+<p>Your profit per order is simple arithmetic: <strong>selling price − product cost − shipping − commission/fees − return and penalty costs − packaging</strong>. The trap is that returns and penalties are averaged across orders. If one in five orders comes back and each return costs you shipping both ways, that cost belongs in every order's calculation — which is why this calculator has a return/penalty field. Take last month's total return and penalty deductions from your payment sheet, divide by total orders, and use that number.</p>
+<h2>Break-even price: the number that protects you</h2>
+<p>The break-even selling price is the lowest price at which you stop losing money. List below it and volume only makes the loss bigger. A healthy Meesho listing usually keeps at least 15–25% margin after all costs, because prices get matched, ads get tested, and return rates spike in sale season. If your break-even is close to the market price, the product — not the price — is the problem: renegotiate product cost or pick a different item.</p>
+<h2>Price is only half the job</h2>
+<p>A profitable price on a listing nobody sees earns nothing. Missing attributes, wrong categories and duplicate listings suppress visibility on Meesho just like any marketplace. Run your catalog through our <a href="/tools/catalog-checker/">free catalog checker</a>, read <a href="/blog/meesho-trending-products-winter/">what is trending on Meesho this season</a>, and if you want a human eye on it, start with a <a href="/contact/">free audit of 20 listings</a>.</p>
+
+
+<h2>Meesho seller profit: a worked example</h2>
+<p>Say you list a kurti at ₹499. Your product cost is ₹220, shipping charged to you is ₹70, packaging is ₹20, and returns plus penalties average ₹30 per order across the month. Your real profit is 499 − 220 − 70 − 20 − 30 = <strong>₹159 per order</strong>, a margin of about 32%. Your break-even price is ₹340 — list below that and every order loses money, no matter how many you sell. Now imagine a competitor forces you to ₹399: profit falls to ₹59, margin under 15%, and one bad return week wipes out the month. This is why calculating before listing matters more than selling more units.</p>
+<h2>What costs should Meesho sellers include?</h2>
+<ul>
+<li><strong>Product cost</strong> — what you actually pay your supplier, including transport to your warehouse.</li>
+<li><strong>Shipping charge</strong> — the amount deducted per delivered order in your payment sheet; it varies by weight and category.</li>
+<li><strong>Commission and fees</strong> — category-dependent; enter the percentage from your Supplier Panel if it applies to your category.</li>
+<li><strong>Returns and penalties</strong> — total return shipping and penalty deductions last month divided by total orders. This average is the honest number.</li>
+<li><strong>Packaging and handling</strong> — boxes, tape, labels, and your time packing each order.</li>
+<li><strong>Ads</strong> — if you run Meesho ads, add average ad spend per order as an extra cost.</li>
+</ul>
+<h2>How to improve Meesho margin without raising price</h2>
+<p>Raising price is the obvious lever, but not the only one. Reduce return rate with accurate size charts, honest colour names and clear images — returns are usually the biggest hidden cost. Negotiate product cost at volume, or bundle products so one shipping charge carries more value. Fix listing errors that suppress visibility, because free organic orders are always more profitable than ad-driven ones: run your catalog through our <a href="/tools/catalog-checker/">free catalog checker</a> and read <a href="/blog/meesho-trending-products-winter/">what is trending on Meesho this season</a> before your next listing batch.</p>
+<h2>Frequently asked questions</h2>
+<p><strong>Is this calculator official?</strong> No — it is a free planning tool by StaxTech. Always confirm charges in your Meesho Supplier Panel payment sheet, because fees change by category and over time.</p>
+<p><strong>What margin should I target?</strong> After all costs including returns, 15–25% margin is a healthy target for most categories. Under 10% is fragile; negative margin means stop and reprice.</p>
+<p><strong>Does it store my numbers?</strong> No. The calculation runs entirely in your browser; nothing is uploaded.</p>
+</article></div></section>
+<section class="section tight"><div class="wrap"><div class="cta reveal">
+<div><h2>Need a hand with your catalog or data?</h2><p>StaxTech is a founder-led operations business in India. Start with a free audit of 20 listings, then a small paid pilot if it helps.</p></div>
+<div class="actions"><a class="btn primary" href="/contact/">Start a paid pilot</a></div>
+</div></div></section>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand footer-brand" href="/" aria-label="StaxTech home"><img class="brand-logo" src="/assets/logo-white.svg" width="970" height="280" alt="StaxTech"></a>
+<p class="footer-about">Founder-led, process-driven back-office outsourcing for global businesses. Small paid pilots, clear deliverables and responsible operational support.</p>
+<a href="mailto:info@staxtech.in" class="footer-email">info@staxtech.in</a></div>
+<div><h3>Services</h3><div class="footer-links"><a href="/services/ecommerce-operations/">E-commerce operations</a><a href="/services/data-processing/">Data processing</a><a href="/services/ticketing-operations/">Ticketing operations</a><a href="/services/bpo-subcontracting/">BPO subcontracting</a><a href="/services/ai-data-operations/">AI data operations</a><a href="/services/logistics-back-office/">Logistics back-office</a></div></div>
+<div><h3>Company</h3><div class="footer-links"><a href="/about/">About StaxTech</a><a href="/tools/">Free tools</a><a href="/blog/">Blog</a><a href="/work/">Demonstration projects</a><a href="/contact/">Contact us</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></div></div>
+<div class="footer-contact"><h3>Get started</h3><p>Start with one measurable workflow and a scoped paid pilot. Agree the scope and rate before any processing begins.</p><span class="reg">MSME (Udyam) registered · India</span></div>
+</div>
+<div class="footer-bottom"><span>© <span data-year>2026</span> StaxTech. All rights reserved.</span>
+<div><span>Business operations · Worldwide</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div>
+</div></footer>
+</body></html>
