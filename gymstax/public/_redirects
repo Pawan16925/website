@@ -1,0 +1,5 @@
+/member/*  /member.html  200
+/member    /member.html  200
+/portal/*  /member.html  200
+/portal    /member.html  200
+/*         /index.html   200

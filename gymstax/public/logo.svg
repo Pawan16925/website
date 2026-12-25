@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="gymGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <!-- Background Rounded Shield -->
+  <rect x="5" y="5" width="90" height="90" rx="24" fill="#111827" stroke="#1f2937" stroke-width="2"/>
+  
+  <!-- Stylized Dumbbell / Stax Icon -->
+  <!-- Left Weight Plate -->
+  <rect x="22" y="28" width="10" height="44" rx="4" fill="url(#gymGrad)" />
+  <rect x="34" y="34" width="7" height="32" rx="3" fill="#374151" />
+  
+  <!-- Center Bar -->
+  <rect x="36" y="46" width="28" height="8" rx="2" fill="#9ca3af" />
+  <circle cx="50" cy="50" r="3" fill="#10b981" />
+  
+  <!-- Right Weight Plate -->
+  <rect x="59" y="34" width="7" height="32" rx="3" fill="#374151" />
+  <rect x="68" y="28" width="10" height="44" rx="4" fill="url(#gymGrad)" />
+
+  <!-- Accent Energy Sparks -->
+  <circle cx="50" cy="24" r="3" fill="#34d399" />
+  <circle cx="50" cy="76" r="3" fill="#34d399" />
+</svg>
