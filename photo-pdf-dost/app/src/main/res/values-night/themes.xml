@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PhotoPdfDost" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#7FBCE8</item>
+        <item name="colorOnPrimary">#06365E</item>
+        <item name="colorPrimaryContainer">#0B4A7E</item>
+        <item name="colorOnPrimaryContainer">#D6E9F7</item>
+        <item name="colorSecondary">@color/brand_amber</item>
+        <item name="colorOnSecondary">#3A2A00</item>
+        <item name="android:windowBackground">@color/surface_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
