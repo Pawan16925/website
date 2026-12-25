@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'in.photopdfdost.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "in.photopdfdost.app"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/release.keystore"
+            storeFile file(ksPath)
+            storePassword System.getenv("KEYSTORE_PASSWORD") ?: "photopdfdost"
+            keyAlias System.getenv("KEY_ALIAS") ?: "photopdfdost"
+            keyPassword System.getenv("KEY_PASSWORD") ?: "photopdfdost"
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+}
