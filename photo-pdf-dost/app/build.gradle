@@ -72,3 +72,14 @@ dependencies {
     implementation 'com.google.mlkit:text-recognition:16.0.1'
     implementation 'com.google.mlkit:text-recognition-devanagari:16.0.1'
 }
+
+// TEMP diagnostic: surface build failure as GitHub annotation
+gradle.buildFinished { result ->
+    if (result.failure != null) {
+        def t = result.failure
+        while (t != null) {
+            println "::error::BUILDFAIL ${t.class.name}: ${t.message?.take(500)}"
+            t = t.cause
+        }
+    }
+}
