@@ -1,0 +1,57 @@
+name: Build GymStax
+
+on:
+  push:
+    branches: [app-build]
+    paths:
+      - 'gymstax/**'
+      - '.github/workflows/build-gymstax.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: https://dgqekxbzvwuyollvzeyv.supabase.co
+      VITE_SUPABASE_ANON_KEY: sb_publishable_JBv4qT257ArgujI3CMNT3w_59q8zCIL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.11.1'
+      - name: Decode binary assets
+        working-directory: gymstax
+        run: |
+          python3 - <<'PY'
+          import base64,os
+          for line in open('assets-base64.txt'):
+              path,b64=line.rstrip('\n').split('\t')
+              os.makedirs(os.path.dirname(path),exist_ok=True)
+              open(path,'wb').write(base64.b64decode(b64))
+          print('assets decoded')
+          PY
+      - name: Install and build web
+        working-directory: gymstax
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          npx cap sync android
+      - name: Build unsigned AAB
+        working-directory: gymstax/android
+        run: gradle bundleRelease --console=plain
+      - name: Publish release file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete gymstax-v1 --yes --cleanup-tag || true
+          gh release create gymstax-v1 --title "GymStax unsigned AAB" --notes "Unsigned, sign locally" gymstax/android/app/build/outputs/bundle/release/*.aab
