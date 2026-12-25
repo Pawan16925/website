@@ -1,0 +1,38 @@
+name: Build Photo PDF Dost
+
+on:
+  push:
+    branches: [app-build]
+    paths:
+      - 'photo-pdf-dost/**'
+      - '.github/workflows/build-photo-pdf-dost.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+      - name: Generate signing keystore
+        working-directory: photo-pdf-dost
+        run: |
+          keytool -genkeypair -v -keystore release.keystore -alias photopdfdost -keyalg RSA -keysize 2048 -validity 10000 -storepass photopdfdost -keypass photopdfdost -dname "CN=Pawan Kushwaha, O=StaxTech, L=Yamuna Nagar, ST=Haryana, C=IN"
+      - name: Build release AAB and APK
+        working-directory: photo-pdf-dost
+        run: gradle bundleRelease assembleRelease --console=plain
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-pdf-dost-release
+          retention-days: 3
+          path: |
+            photo-pdf-dost/app/build/outputs/bundle/release/*.aab
+            photo-pdf-dost/app/build/outputs/apk/release/*.apk
+            photo-pdf-dost/release.keystore
