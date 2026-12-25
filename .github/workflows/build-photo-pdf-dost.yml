@@ -1,4 +1,6 @@
 name: Build Photo PDF Dost
+permissions:
+  contents: write
 
 on:
   push:
@@ -36,3 +38,9 @@ jobs:
             photo-pdf-dost/app/build/outputs/bundle/release/*.aab
             photo-pdf-dost/app/build/outputs/apk/release/*.apk
             photo-pdf-dost/release.keystore
+      - name: Publish release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete photo-pdf-dost-v1 --yes --cleanup-tag || true
+          gh release create photo-pdf-dost-v1 --title "Photo PDF Dost v1.0" --notes "Release AAB and APK" photo-pdf-dost/app/build/outputs/bundle/release/*.aab photo-pdf-dost/app/build/outputs/apk/release/*.apk
