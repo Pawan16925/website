@@ -1,0 +1,77 @@
+/* StaxTech hero — 3D animated banner card (ops navy theme) */
+.hero{padding:4.5rem 0 5.5rem;text-align:left}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;position:relative;z-index:2}
+.hero-copy{max-width:600px}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border-radius:50px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#cfe0fb;font-size:.85rem;font-weight:600;letter-spacing:.4px;margin-bottom:1.4rem;backdrop-filter:blur(6px)}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 0 0 rgba(46,230,168,.6);animation:heroPulse 2s infinite}
+@keyframes heroPulse{70%{box-shadow:0 0 0 9px rgba(46,230,168,0)}100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
+.hero h1{margin-bottom:1.1rem}
+.hero h1 .grad{background:linear-gradient(92deg,#7db4ff,#2ee6a8 55%,#f2c96b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy p{margin:0 0 2.2rem;font-size:1.15rem}
+.hero .btn-group{justify-content:flex-start}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.hero-chips span{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .95rem;border-radius:50px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#d7e5fb;font-size:.88rem;font-weight:500}
+.hero-chips i{color:#2ee6a8}
+
+/* 3D stage */
+.hero-stage{position:relative;perspective:1200px;min-height:440px}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.85;pointer-events:none}
+.orb-a{width:150px;height:150px;top:-30px;right:6%;background:radial-gradient(circle at 32% 30%,#9cc4ff,#2f6bff 55%,#123a8f);animation:floatY 7s ease-in-out infinite}
+.orb-b{width:74px;height:74px;bottom:6%;left:-14px;background:radial-gradient(circle at 32% 30%,#a7f3dd,#0fbfA8 55%,#067a66);animation:floatY 6s ease-in-out infinite reverse}
+.orb-c{width:46px;height:46px;top:16%;left:2%;background:radial-gradient(circle at 32% 30%,#ffe9b8,#d9a441 60%,#9a6d1e);animation:floatY 8s ease-in-out infinite}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.hero-ring{position:absolute;inset:8% -4% auto auto;width:420px;height:420px;border-radius:50%;border:1.5px dashed rgba(157,196,255,.35);animation:spinSlow 40s linear infinite;pointer-events:none}
+.hero-ring::after{content:'';position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:#f2c96b;box-shadow:0 0 16px #f2c96b}
+@keyframes spinSlow{100%{transform:rotate(360deg)}}
+
+.hero-card-wrap{position:relative;transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
+.banner-card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:1.4rem;backdrop-filter:blur(14px);box-shadow:0 40px 80px -30px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25);transform:translateZ(40px)}
+.banner-card .bc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.banner-card .bc-logo{height:34px;filter:brightness(0) invert(1)}
+.banner-card .bc-live{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;letter-spacing:1px;color:#2ee6a8;text-transform:uppercase}
+.banner-card .bc-live::before{content:'';width:8px;height:8px;border-radius:50%;background:#2ee6a8;animation:heroPulse 2s infinite}
+.banner-pic{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:linear-gradient(150deg,#0d2a5e,#071633);transform:translateZ(30px)}
+.banner-pic svg{display:block;width:100%;height:auto}
+.bc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem;transform:translateZ(50px)}
+.bc-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.75rem .6rem;text-align:center}
+.bc-stats b{display:block;color:#fff;font-size:1.05rem;line-height:1.2}
+.bc-stats small{color:#a9c2e8;font-size:.72rem;letter-spacing:.3px}
+
+.mini-card{position:absolute;display:flex;align-items:center;gap:.7rem;background:rgba(255,255,255,.96);color:#0a1930;border-radius:16px;padding:.8rem 1.05rem;box-shadow:0 24px 44px -16px rgba(0,0,0,.55);font-weight:700;font-size:.92rem;z-index:3}
+.mini-card small{display:block;font-weight:500;color:#5a6d8c;font-size:.76rem}
+.mini-card .mc-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.05rem;flex:none}
+.mc-web{top:-26px;left:-34px;transform:translateZ(90px);animation:floatY 5.5s ease-in-out infinite}
+.mc-web .mc-icon{background:linear-gradient(135deg,#1b4fd0,#0d74b8)}
+.mc-intern{bottom:38px;right:-30px;transform:translateZ(100px);animation:floatY 6.5s ease-in-out infinite reverse}
+.mc-intern .mc-icon{background:linear-gradient(135deg,#067a66,#0fbfA8)}
+.mc-cloud{bottom:-26px;left:8%;transform:translateZ(80px);animation:floatY 7.5s ease-in-out infinite}
+.mc-cloud .mc-icon{background:linear-gradient(135deg,#d9a441,#b97f1f)}
+
+@media(max-width:992px){
+  .hero{padding:3.2rem 0 4.5rem;text-align:center}
+  .hero-grid{grid-template-columns:1fr;gap:3.2rem}
+  .hero-copy{margin:0 auto}
+  .hero-copy p{margin-left:auto;margin-right:auto}
+  .hero .btn-group,.hero-chips{justify-content:center}
+  .hero-stage{min-height:0;max-width:520px;margin:0 auto;width:100%}
+  .mc-web{left:-6px}.mc-intern{right:-6px}
+  .hero-ring{width:300px;height:300px}
+}
+@media(max-width:480px){
+  .mini-card{padding:.6rem .8rem;font-size:.82rem}
+  .mini-card .mc-icon{width:34px;height:34px}
+  .mc-cloud{display:none}
+  .bc-stats b{font-size:.92rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-orb,.hero-ring,.mini-card,.hero-badge .dot,.banner-card .bc-live::before{animation:none!important}
+  .hero-card-wrap{transition:none}
+}
+
+/* Premium refinement */
+.hero{padding:5rem 0 6rem}
+.hero h1{font-size:clamp(2.6rem,4.6vw,4rem);letter-spacing:-.03em;line-height:1.08}
+.banner-card{border-radius:26px;box-shadow:0 44px 84px -32px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.28)}
+.mini-card{border:1px solid rgba(230,223,210,.9)}
+@media(max-width:768px){.hero{padding:3.4rem 0 4.6rem}.hero-stage{max-width:480px}}
+@media(max-width:400px){.mc-web{top:-18px}.mc-intern{bottom:24px}.bc-stats{gap:.5rem}.bc-stats div{padding:.6rem .35rem}}

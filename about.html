@@ -6,7 +6,7 @@
     <title>About Us - StaxTech | Building the Future of Tech</title>
 
       <!-- Favicon and Theme Color -->
-    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
        <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9005733002223091"
      crossorigin="anonymous"></script>
@@ -14,7 +14,7 @@
     <meta name="keywords" content="About StaxTech, StaxTech team, tech startup India, digital solutions, student internships, web development" />
     <meta name="author" content="StaxTech" />
 
-    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0a0a1a" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,19 +225,20 @@
             .footer-column .social-icons { justify-content: center; }
         }
     </style>
+<link rel="stylesheet" href="assets/theme-ops.css" />
 </head>
 <body>
     <div class="preloader" id="preloader"><div class="spinner"></div></div>
 
     <header class="header" id="header">
         <div class="container">
-            <a href="index.html" class="logo"><img src="assets/logo.png" alt="StaxTech Logo" onerror="this.onerror=null;this.src='https://placehold.co/150x40/4f46e5/FFFFFF?text=StaxTech&font=inter';"></a>
+            <a href="index.html" class="logo"><img src="assets/logo.svg" alt="StaxTech Logo" onerror="this.onerror=null;this.src='https://placehold.co/150x40/4f46e5/FFFFFF?text=StaxTech&font=inter';"></a>
             <nav>
                 <ul class="nav-links" id="nav-links">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html" class="active">About Us</a></li>
                     <li><a href="services.html">Services</a></li>
-                    <li><a href="https://staxtech.in/">Internship</a></li>
+                    <li><a href="apply.html">Internship</a></li>
                     <li><a href="server.html">Verification</a></li>
                 </ul>
             </nav>
@@ -306,23 +307,12 @@
             </div>
         </section>
 
-        <section class="section stats-section">
-            <div class="container">
-                <h2>Our Impact by the Numbers</h2>
-                <div class="stats-grid">
-                    <div class="stat-item"><h3 class="stat-counter" data-target="200">0+</h3><p>Students Trained</p></div>
-                    <div class="stat-item"><h3 class="stat-counter" data-target="50">0+</h3><p>Projects Delivered</p></div>
-                    <div class="stat-item"><h3 class="stat-counter" data-target="1000">0+</h3><p>Community Members</p></div>
-                    <div class="stat-item"><h3 class="stat-counter" data-target="100">0%</h3><p>Satisfaction Rate</p></div>
-                </div>
-            </div>
-        </section>
 
         <section class="section cta-section">
             <div class="container fade-in">
                 <h2>Join Us Today!</h2>
                 <p>Start building your future with StaxTech!</p>
-                <a href="https://staxtech.in/" class="btn">Explore Internships</a>
+                <a href="apply.html" class="btn">Explore Internships</a>
             </div>
         </section>
     </main>
@@ -330,8 +320,8 @@
     <footer class="footer">
         <div class="container">
              <div class="footer-grid">
-                 <div class="footer-column"><h4>StaxTech</h4><p>Building futures with innovative technology.</p><div class="social-icons" style="display:flex; gap: 1rem;"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a></div></div>
-                 <div class="footer-column"><h4>Explore</h4><ul class="footer-links"><li><a href="services.html">Services</a></li><li><a href="https://staxtech.in/">Internships</a></li><li><a href="#">Contact</a></li></ul></div>
+                 <div class="footer-column"><h4>StaxTech</h4><p>Building futures with innovative technology.</p><div class="social-icons" style="display:flex; gap: 1rem;"><a href="https://www.linkedin.com/company/stax-tech/" target="_blank" rel="noopener" aria-label="StaxTech on LinkedIn"><i class="fab fa-linkedin"></i></a></div></div>
+                 <div class="footer-column"><h4>Explore</h4><ul class="footer-links"><li><a href="services.html">Services</a></li><li><a href="apply.html">Internships</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
                  <div class="footer-column"><h4>Legal</h4><ul class="footer-links"><li><a href="terms.html">Terms of Service</a></li><li><a href="terms.html">Privacy Policy</a></li></ul></div>
             </div>
             <div class="footer-bottom"><p>&copy; <span id="currentYear"></span> StaxTech. All Rights Reserved.</p></div>
@@ -416,30 +406,13 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    if (entry.target.classList.contains('stat-counter')) {
-                        animateCounter(entry.target);
-                    }
                     observer.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.1 });
         
-        document.querySelectorAll('.fade-in, .stat-counter').forEach(el => observer.observe(el));
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
         
-        // --- Stat Counter ---
-        function animateCounter(counter) {
-            const target = +counter.getAttribute('data-target');
-            const duration = 2000;
-            let start = null;
-            const step = (timestamp) => {
-                if (!start) start = timestamp;
-                const progress = Math.min((timestamp - start) / duration, 1);
-                counter.innerText = Math.floor(progress * target) + (counter.innerText.match(/[^\d.-]+/) || [''])[0];
-                if (progress < 1) window.requestAnimationFrame(step);
-            };
-            window.requestAnimationFrame(step);
-        }
-
         // --- Consistent Header, Menu, Footer Logic ---
         const header = document.getElementById('header');
         const menuToggle = document.getElementById('menu-toggle');

@@ -1,0 +1,21 @@
+# StaxTech migration redirects — current B2B site ops.staxtech.in par jayegi.
+# Order important hai: specific rules pehle, Netlify first-match use karta hai.
+# NOTE: ye tabhi kaam karenge jab ops.staxtech.in live ho (DNS abhi nahi chheda gaya).
+
+# Current blog -> ops subdomain
+/blog/*  https://ops.staxtech.in/blog/:splat  301!
+/blog  https://ops.staxtech.in/blog/  301!
+
+# Current seller tools (sirf ye 4 slugs; baaki /tools/* nayi site par rahenge)
+/tools/catalog-checker/*  https://ops.staxtech.in/tools/catalog-checker/:splat  301!
+/tools/catalog-checker  https://ops.staxtech.in/tools/catalog-checker/  301!
+/tools/meesho-profit-calculator/*  https://ops.staxtech.in/tools/meesho-profit-calculator/:splat  301!
+/tools/meesho-profit-calculator  https://ops.staxtech.in/tools/meesho-profit-calculator/  301!
+/tools/amazon-fee-calculator/*  https://ops.staxtech.in/tools/amazon-fee-calculator/:splat  301!
+/tools/amazon-fee-calculator  https://ops.staxtech.in/tools/amazon-fee-calculator/  301!
+/tools/listing-title-checker/*  https://ops.staxtech.in/tools/listing-title-checker/:splat  301!
+/tools/listing-title-checker  https://ops.staxtech.in/tools/listing-title-checker/  301!
+
+# Contact (zip site me alag contact page nahi hai; form ops site par rahega)
+/contact/*  https://ops.staxtech.in/contact/:splat  301!
+/contact  https://ops.staxtech.in/contact/  301!
