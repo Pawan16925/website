@@ -28,15 +28,15 @@
                     },
                     colors: {
                         brand: {
-                            50: '#f0f4ff',
-                            100: '#e1e9ff',
-                            500: '#3b62ff',
-                            600: '#264bf2',
-                            900: '#14257a',
+                            50: '#eef2fb',
+                            100: '#dde6f5',
+                            500: '#1b4fd0',
+                            600: '#1b4fd0',
+                            900: '#0a1930',
                         },
                         accent: {
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
+                            400: '#5b84d6',
+                            500: '#1b4fd0',
                         }
                     },
                     boxShadow: {
@@ -71,7 +71,7 @@
     <style>
         /* Modern Glassmorphism Background (Same as main portal) */
         body {
-            background: linear-gradient(135deg, #f0f4ff 0%, #e1e9ff 100%);
+            background: linear-gradient(135deg, #eef2fb 0%, #dde6f5 100%);
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
@@ -120,13 +120,13 @@
         }
         .text-glitch::before {
             left: 2px;
-            text-shadow: -2px 0 #38bdf8;
+            text-shadow: -2px 0 #5b84d6;
             clip: rect(24px, 550px, 90px, 0);
             animation: glitch-anim 3s infinite linear alternate-reverse;
         }
         .text-glitch::after {
             left: -2px;
-            text-shadow: -2px 0 #3b62ff;
+            text-shadow: -2px 0 #1b4fd0;
             clip: rect(85px, 550px, 140px, 0);
             animation: glitch-anim 2.5s infinite linear alternate-reverse;
         }
@@ -162,10 +162,10 @@
         .action-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 10px 25px -5px rgba(59, 98, 255, 0.1), 0 8px 10px -6px rgba(59, 98, 255, 0.1);
-            border-color: #e1e9ff;
+            border-color: #dde6f5;
         }
     </style>
-<link rel="stylesheet" href="assets/theme-ops.css" />
+<link rel="stylesheet" href="assets/theme-ops.css?v=3" />
 </head>
 <body class="flex items-center justify-center p-4 sm:p-6 lg:p-8 font-sans text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
 
