@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaxTech - Professional Technology Solutions & Internships</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="StaxTech empowers businesses and students with innovative technology solutions, custom software, and practical hands-on internship programs." />
+    <meta name="keywords" content="IT solutions, digital services, internship, technology training, software development, web apps, mobile apps, StaxTech" />
+    <meta name="author" content="StaxTech" />
+
+    <!-- Google Fonts: Plus Jakarta Sans (Matching Portal) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons (Matching Portal) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Three.js for Hero Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#3b62ff',
+                            600: '#264bf2',
+                            900: '#14257a',
+                        },
+                        accent: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(59, 98, 255, 0.3)',
+                        'inner-light': 'inset 0 2px 4px 0 rgba(255, 255, 255, 0.3)',
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: 0, transform: 'translateY(30px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        },
+                        shimmer: {
+                            'from': { backgroundPosition: '200% 0' },
+                            'to': { backgroundPosition: '-200% 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Modern Glassmorphism Background (Matching Portal) */
+        body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e1e9ff 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Abstract Background Shapes */
+        .bg-shape {
+            position: fixed;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 10s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        
+        .shape-1 {
+            top: -10%;
+            left: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: rgba(59, 98, 255, 0.3);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        }
+
+        .shape-2 {
+            bottom: 10%;
+            right: -10%;
+            width: 35vw;
+            height: 35vw;
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation-delay: -5s;
+        }
+
+        /* Preloader */
+        #preloader {
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        /* Glass Text Effect */
+        .text-gradient {
+            background: linear-gradient(to right, #14257a, #3b62ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f0f4ff; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased selection:bg-brand-500 selection:text-white relative">
+
+    <!-- Ambient Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[9999] bg-white/90 backdrop-blur-md flex items-center justify-center">
+        <div class="w-12 h-12 border-4 border-brand-100 border-t-brand-600 rounded-full animate-spin"></div>
+    </div>
+
+    <!-- Glassmorphism Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/40 backdrop-blur-lg border-b border-white/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2 group">
+                    <img src="assets/logo2.png" alt="StaxTech Logo" class="h-10 w-auto group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/40x40/3b62ff/ffffff?text=ST';">
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-brand-600 transition-colors">StaxTech</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-bold text-brand-600 transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-brand-600 after:rounded-full">Home</a>
+                    <a href="#about" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">About</a>
+                    <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Services</a>
+                    <a href="#testimonials" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Testimonials</a>
+                    <a href="https://staxtech.in/apply?ref=STAXTECH" target="_blank" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold shadow-lg hover:bg-brand-600 hover:shadow-glow transition-all transform hover:-translate-y-0.5">
+                        Apply Now
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:text-brand-600 transition-colors">
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-xl overflow-hidden">
+            <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col items-center">
+                <a href="#home" class="block px-3 py-3 text-base font-bold text-brand-600">Home</a>
+                <a href="#about" class="block px-3 py-3 text-base font-semibold text-slate-600 hover:text-brand-600">About</a>
+                <a href="#services" class="block px-3 py-3 text-base font-semibold text-slate-600 hover:text-brand-600">Services</a>
+                <a href="#testimonials" class="block px-3 py-3 text-base font-semibold text-slate-600 hover:text-brand-600">Testimonials</a>
+                <a href="https://staxtech.in/apply?ref=STAXTECH" target="_blank" class="mt-4 w-full text-center px-5 py-3 rounded-xl bg-brand-600 text-white font-bold shadow-md">Apply Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
+            <!-- 3D Canvas Background -->
+            <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-0 opacity-60"></canvas>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center animate-slide-up">
+                
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 backdrop-blur-md border border-white border-opacity-60 shadow-sm mb-8 text-sm font-bold text-brand-600">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                    </span>
+                    Empowering the next generation of tech
+                </div>
+
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-6 text-slate-900 leading-[1.1]">
+                    IT Solutions & <br class="hidden md:block"/>
+                    <span class="text-gradient">Real-World Internships</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-slate-600 font-medium max-w-2xl mx-auto mb-10 leading-relaxed">
+                    StaxTech supports your growth with innovative enterprise solutions and hands-on training to build the real-world skills you need.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#services" class="relative overflow-hidden group w-full sm:w-auto flex justify-center items-center py-4 px-8 rounded-2xl shadow-xl shadow-brand-500/20 text-base font-bold text-white bg-brand-600 hover:bg-brand-700 hover:shadow-glow transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] pointer-events-none"></div>
+                        <span class="flex items-center gap-2 relative z-10">
+                            Our Services <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </a>
+                    
+                    <a href="https://staxtech.in/apply?ref=STAXTECH" target="_blank" class="w-full sm:w-auto flex justify-center items-center py-4 px-8 rounded-2xl border-2 border-white bg-white/40 backdrop-blur-md text-base font-bold text-slate-800 hover:bg-white hover:border-brand-200 hover:text-brand-600 shadow-glass transition-all duration-300 transform hover:-translate-y-1">
+                        <i class="ph-bold ph-student mr-2"></i> Join Internship
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                
+                <div class="bg-white/60 backdrop-blur-xl rounded-[2.5rem] border border-white p-8 md:p-12 lg:p-16 shadow-glass overflow-hidden relative">
+                    <!-- Abstract Decor inside card -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand-100 rounded-full blur-3xl opacity-50 -mr-20 -mt-20 pointer-events-none"></div>
+
+                    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10">
+                        <div class="order-2 lg:order-1 relative group">
+                            <div class="absolute inset-0 bg-brand-500 rounded-3xl transform rotate-3 scale-105 opacity-20 group-hover:rotate-6 transition-transform duration-500"></div>
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Team collaborating" 
+                                 class="relative rounded-3xl shadow-xl w-full object-cover aspect-video lg:aspect-[4/3] border border-white/50"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/f0f4ff/3b62ff?text=Collaboration';">
+                        </div>
+                        
+                        <div class="order-1 lg:order-2">
+                            <span class="text-brand-600 font-bold tracking-wider uppercase text-sm mb-3 block">Why Choose StaxTech</span>
+                            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 tracking-tight">Your Partner in Digital Transformation</h2>
+                            <p class="text-slate-600 mb-8 text-lg leading-relaxed">
+                                We provide end-to-end digital services, custom software development, and cloud-based IT solutions designed to elevate your business and accelerate your career.
+                            </p>
+                            
+                            <ul class="space-y-4">
+                                <li class="flex items-center gap-4 bg-white/50 rounded-xl p-3 border border-white/40 hover:bg-white/80 transition-colors">
+                                    <div class="bg-brand-100 p-2 rounded-lg text-brand-600"><i class="ph-bold ph-code text-xl"></i></div>
+                                    <span class="font-semibold text-slate-800">Custom Software & Web Apps</span>
+                                </li>
+                                <li class="flex items-center gap-4 bg-white/50 rounded-xl p-3 border border-white/40 hover:bg-white/80 transition-colors">
+                                    <div class="bg-accent-100 p-2 rounded-lg text-accent-500"><i class="ph-bold ph-device-mobile text-xl"></i></div>
+                                    <span class="font-semibold text-slate-800">Mobile App Development</span>
+                                </li>
+                                <li class="flex items-center gap-4 bg-white/50 rounded-xl p-3 border border-white/40 hover:bg-white/80 transition-colors">
+                                    <div class="bg-indigo-100 p-2 rounded-lg text-indigo-500"><i class="ph-bold ph-cloud text-xl"></i></div>
+                                    <span class="font-semibold text-slate-800">Cloud Solutions & IT Support</span>
+                                </li>
+                                <li class="flex items-center gap-4 bg-white/50 rounded-xl p-3 border border-white/40 hover:bg-white/80 transition-colors">
+                                    <div class="bg-emerald-100 p-2 rounded-lg text-emerald-500"><i class="ph-bold ph-graduation-cap text-xl"></i></div>
+                                    <span class="font-semibold text-slate-800">Internship & Hands-on Training</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-brand-600 font-bold tracking-wider uppercase text-sm mb-2 block">Our Expertise</span>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Services We Offer</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Service Card 1 -->
+                    <div class="reveal bg-white/70 backdrop-blur-lg border border-white rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 shadow-glass hover:shadow-xl group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-brand-400/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500"></div>
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-brand-600 text-3xl mb-6 shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
+                            <i class="ph-duotone ph-desktop"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 tracking-tight">Web Development</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed font-medium">Building responsive and scalable websites with modern frameworks and tools tailored to your needs.</p>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="reveal delay-100 bg-white/70 backdrop-blur-lg border border-white rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 shadow-glass hover:shadow-xl group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-accent-400/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500"></div>
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-accent-500 text-3xl mb-6 shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
+                            <i class="ph-duotone ph-device-mobile"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 tracking-tight">Mobile Apps</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed font-medium">Designing intuitive and high-performance mobile experiences natively for both Android and iOS platforms.</p>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="reveal delay-200 bg-white/70 backdrop-blur-lg border border-white rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 shadow-glass hover:shadow-xl group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-400/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500"></div>
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-indigo-500 text-3xl mb-6 shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
+                            <i class="ph-duotone ph-cloud-arrow-up"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 tracking-tight">Cloud Solutions</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed font-medium">Deploying secure cloud infrastructure and maintenance protocols for small to large-scale businesses.</p>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="reveal delay-300 bg-white/70 backdrop-blur-lg border border-white rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 shadow-glass hover:shadow-xl group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-400/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500"></div>
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-emerald-500 text-3xl mb-6 shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
+                            <i class="ph-duotone ph-student"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 tracking-tight">Internships</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed font-medium">Hands-on mentorship programs specifically designed to help students gain practical industry experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24 relative z-10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="text-center mb-16">
+                    <span class="text-brand-600 font-bold tracking-wider uppercase text-sm mb-2 block">Testimonials</span>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">What They Say</h2>
+                </div>
+
+                <div class="relative">
+                    <!-- Carousel Container -->
+                    <div class="overflow-hidden bg-white/60 backdrop-blur-xl border border-white rounded-[2.5rem] shadow-glass" id="testimonial-carousel">
+                        <div class="flex transition-transform duration-500 ease-out" id="testimonial-track">
+                            
+                            <!-- Slide 1 -->
+                            <div class="w-full flex-shrink-0 p-8 md:p-16 text-center relative">
+                                <i class="ph-fill ph-quotes text-6xl text-brand-100 absolute top-8 left-8"></i>
+                                <div class="relative z-10">
+                                    <div class="flex justify-center gap-1 text-yellow-400 mb-6 text-xl">
+                                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                                    </div>
+                                    <p class="text-xl md:text-2xl font-medium text-slate-700 leading-relaxed mb-8 italic">
+                                        "The internship at StaxTech was a game-changer. It helped me gain practical skills that textbooks never taught and prepared me for the real world."
+                                    </p>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-slate-900">Riya Sharma</h4>
+                                        <p class="text-brand-600 font-semibold text-sm">Software Intern</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="w-full flex-shrink-0 p-8 md:p-16 text-center relative">
+                                <i class="ph-fill ph-quotes text-6xl text-brand-100 absolute top-8 left-8"></i>
+                                <div class="relative z-10">
+                                    <div class="flex justify-center gap-1 text-yellow-400 mb-6 text-xl">
+                                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                                    </div>
+                                    <p class="text-xl md:text-2xl font-medium text-slate-700 leading-relaxed mb-8 italic">
+                                        "StaxTech's cloud solutions helped our startup scale rapidly without any downtime. Their team is professional, responsive, and highly skilled."
+                                    </p>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-slate-900">Aman Verma</h4>
+                                        <p class="text-brand-600 font-semibold text-sm">Python Developer</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div class="w-full flex-shrink-0 p-8 md:p-16 text-center relative">
+                                <i class="ph-fill ph-quotes text-6xl text-brand-100 absolute top-8 left-8"></i>
+                                <div class="relative z-10">
+                                    <div class="flex justify-center gap-1 text-yellow-400 mb-6 text-xl">
+                                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                                    </div>
+                                    <p class="text-xl md:text-2xl font-medium text-slate-700 leading-relaxed mb-8 italic">
+                                        "The web application they developed for us exceeded all expectations. It's fast, user-friendly, and has significantly improved our workflow."
+                                    </p>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-slate-900">Priya Singh</h4>
+                                        <p class="text-brand-600 font-semibold text-sm">Frontend Developer</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Navigation Dots -->
+                    <div class="flex justify-center mt-8 gap-3" id="carousel-dots">
+                        <button class="w-3 h-3 rounded-full bg-brand-600 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500"></button>
+                        <button class="w-3 h-3 rounded-full bg-brand-200 hover:bg-brand-400 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500"></button>
+                        <button class="w-3 h-3 rounded-full bg-brand-200 hover:bg-brand-400 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/+918816925088?text=Hello%20StaxTech!%20I'm%20interested%20in%20your%20services." 
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] text-white rounded-2xl flex items-center justify-center text-3xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 animate-[pulse_2s_infinite]" 
+       target="_blank" aria-label="Chat with us on WhatsApp">
+        <i class="ph-fill ph-whatsapp-logo"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-white/60 backdrop-blur-md border-t border-white relative z-10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Brand Col -->
+                <div class="space-y-4">
+                    <a href="#home" class="flex items-center gap-2 mb-4">
+                        <img src="assets/logo2.png" alt="StaxTech Logo" class="h-8 w-auto" onerror="this.src='https://placehold.co/32x32/3b62ff/ffffff?text=ST';">
+                        <span class="text-lg font-extrabold tracking-tight text-slate-900">StaxTech</span>
+                    </a>
+                    <p class="text-sm text-slate-500 font-medium leading-relaxed">
+                        Innovative technology solutions and hands-on internship programs empowering businesses and students.
+                    </p>
+                    <div class="flex gap-3 pt-2">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-brand-50 hover:text-brand-600 hover:border-brand-200 transition-colors"><i class="ph-fill ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-accent-50 hover:text-accent-500 hover:border-accent-200 transition-colors"><i class="ph-fill ph-twitter-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-colors"><i class="ph-fill ph-linkedin-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-pink-50 hover:text-pink-600 hover:border-pink-200 transition-colors"><i class="ph-fill ph-instagram-logo text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links Col -->
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">About</a></li>
+                        <li><a href="#services" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">Services</a></li>
+                        <li><a href="#testimonials" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">Testimonials</a></li>
+                        <li><a href="#" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Internship Col -->
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6">Internships</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://staxtech.in/apply" target="_blank" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">Apply Now</a></li>
+                        <li><a href="verify.html" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">Verify Certificate</a></li>
+                        <li><a href="index.html" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">Offer Letter Portal</a></li>
+                        <li><a href="#" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">Refer & Earn</a></li>
+                        <li><a href="#" class="text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Col -->
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-sm font-semibold text-slate-500">
+                            <i class="ph-fill ph-envelope-simple text-brand-500 mt-1"></i>
+                            <a href="mailto:info@staxtech.in" class="hover:text-brand-600 transition-colors">info@staxtech.in</a>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm font-semibold text-slate-500">
+                            <i class="ph-fill ph-phone-call text-brand-500 mt-1"></i>
+                            <a href="tel:+918816925088" class="hover:text-brand-600 transition-colors">+91 8816925088</a>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm font-semibold text-slate-500">
+                            <i class="ph-fill ph-map-pin text-brand-500 mt-1"></i>
+                            <span>Haryana, India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-200 text-center">
+                <p class="text-xs font-semibold text-slate-400">&copy; <span id="currentYear"></span> StaxTech Inc. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set dynamic year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Preloader ---
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                preloader.style.opacity = '0';
+                setTimeout(() => { preloader.style.visibility = 'hidden'; }, 500);
+            });
+
+            // --- Header Scroll Effect ---
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    header.classList.add('shadow-md', 'bg-white/80');
+                    header.classList.remove('bg-white/40');
+                } else {
+                    header.classList.remove('shadow-md', 'bg-white/80');
+                    header.classList.add('bg-white/40');
+                }
+            });
+
+            // --- Mobile Menu Toggle ---
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                // Change icon
+                const icon = menuBtn.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.classList.remove('ph-x');
+                    icon.classList.add('ph-list');
+                } else {
+                    icon.classList.remove('ph-list');
+                    icon.classList.add('ph-x');
+                }
+            });
+
+            // Close mobile menu on link click
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuBtn.querySelector('i').classList.remove('ph-x');
+                    menuBtn.querySelector('i').classList.add('ph-list');
+                });
+            });
+
+            // --- Scroll Reveal Animation ---
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+            
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                });
+            }, revealOptions);
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+
+            // --- Active Nav Link tracking ---
+            const sections = document.querySelectorAll('section[id]');
+            const navLinksDesktop = document.querySelectorAll('nav a[href^="#"]');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinksDesktop.forEach(link => {
+                    if (link.getAttribute('href') === `#${current}`) {
+                        // Apply active styling
+                        link.classList.remove('text-slate-600', 'after:w-0');
+                        link.classList.add('text-brand-600', 'after:w-full');
+                    } else {
+                        link.classList.add('text-slate-600');
+                        link.classList.remove('text-brand-600', 'after:w-full');
+                    }
+                });
+            });
+
+            // --- Testimonial Carousel ---
+            const track = document.getElementById('testimonial-track');
+            const slides = track.children;
+            const dots = document.getElementById('carousel-dots').children;
+            let currentSlide = 0;
+            const slideCount = slides.length;
+            let autoPlayInterval;
+
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update dots
+                Array.from(dots).forEach((dot, index) => {
+                    if(index === currentSlide) {
+                        dot.className = "w-4 h-3 rounded-full bg-brand-600 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500";
+                    } else {
+                        dot.className = "w-3 h-3 rounded-full bg-brand-200 hover:bg-brand-400 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 cursor-pointer";
+                    }
+                });
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slideCount;
+                updateCarousel();
+            }
+
+            // Click dots
+            Array.from(dots).forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateCarousel();
+                    resetInterval();
+                });
+            });
+
+            function startInterval() {
+                autoPlayInterval = setInterval(nextSlide, 5000);
+            }
+
+            function resetInterval() {
+                clearInterval(autoPlayInterval);
+                startInterval();
+            }
+
+            // Optional swipe logic for mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            document.getElementById('testimonial-carousel').addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, {passive: true});
+
+            document.getElementById('testimonial-carousel').addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                if (touchStartX - touchEndX > 50) { // Swipe left
+                    nextSlide();
+                    resetInterval();
+                }
+                if (touchEndX - touchStartX > 50) { // Swipe right
+                    currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+                    updateCarousel();
+                    resetInterval();
+                }
+            }, {passive: true});
+
+            startInterval();
+
+            // --- Three.js Background Animation (Light Theme Adaptation) ---
+            const canvas = document.getElementById('hero-canvas');
+            if (canvas && window.THREE) {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+                camera.position.z = 2.5;
+
+                const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+                renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                const particleCount = window.innerWidth > 768 ? 4000 : 1500; // less particles on mobile
+                const positions = new Float32Array(particleCount * 3);
+                for (let i = 0; i < particleCount * 3; i++) {
+                    positions[i] = (Math.random() - 0.5) * 10;
+                }
+
+                const particlesGeometry = new THREE.BufferGeometry();
+                particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+                // Using Brand Blue color to match the light theme
+                const particlesMaterial = new THREE.PointsMaterial({
+                    color: 0x3b62ff, // brand-500
+                    size: 0.02,
+                    blending: THREE.NormalBlending, // Normal blending looks better on light bg than additive
+                    transparent: true,
+                    opacity: 0.6
+                });
+
+                const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+                scene.add(particles);
+
+                let animationId;
+                const clock = new THREE.Clock();
+
+                function animate() {
+                    const elapsedTime = clock.getElapsedTime();
+                    particles.rotation.y = elapsedTime * 0.05;
+                    particles.rotation.x = elapsedTime * 0.02;
+                    
+                    // Gentle wave effect
+                    const positionsAttr = particlesGeometry.attributes.position;
+                    for(let i = 0; i < particleCount; i++) {
+                        const i3 = i * 3;
+                        const x = positionsAttr.array[i3];
+                        // Animate Z based on X and Time
+                        positionsAttr.array[i3 + 2] = Math.sin(elapsedTime * 0.5 + x) * 0.2;
+                    }
+                    positionsAttr.needsUpdate = true;
+
+                    renderer.render(scene, camera);
+                    animationId = requestAnimationFrame(animate);
+                }
+
+                function onWindowResize() {
+                    camera.aspect = canvas.clientWidth / canvas.clientHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+                }
+
+                window.addEventListener('resize', onWindowResize);
+                animate();
+
+                // Pause on tab switch to save resources
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) {
+                        cancelAnimationFrame(animationId);
+                    } else {
+                        animate();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
