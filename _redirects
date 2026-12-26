@@ -19,3 +19,13 @@
 # Contact (zip site me alag contact page nahi hai; form ops site par rahega)
 /contact/*  https://ops.staxtech.in/contact/:splat  301!
 /contact  https://ops.staxtech.in/contact/  301!
+
+# Cleanup (all-in-one site): removed spam articles, blank calculator stubs,
+# duplicate cert page and deleted-app privacy page. Force (!) taaki purani
+# files repo me bachi hon to bhi redirect hi chale.
+/articles/*  /  301!
+/articles  /  301!
+/tools/calculator/*  /tools/  301!
+/tools/calculator  /tools/  301!
+/verifycert-old.html  /verifycert-new.html  301!
+/libstax-privacy.html  /  301!

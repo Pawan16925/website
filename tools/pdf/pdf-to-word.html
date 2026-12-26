@@ -40,11 +40,11 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
+                            50: '#eef2fb',
+                            100: '#dde6f5',
+                            500: '#1b4fd0',
+                            600: '#1748b8',
+                            700: '#0a1930',
                         }
                     }
                 }
@@ -81,7 +81,7 @@
             background: #111827;
         }
         ::-webkit-scrollbar-thumb {
-            background: #0ea5e9;
+            background: #1b4fd0;
             border-radius: 4px;
         }
     </style>
@@ -119,7 +119,7 @@
 
             <div class="flex items-center space-x-3">
                 <a href="../index.html" class="flex items-center space-x-1">
-                    <span class="text-xl font-black bg-gradient-to-r from-primary-500 to-indigo-600 bg-clip-text text-transparent">StaxTech</span>
+                    <span class="text-xl font-black bg-gradient-to-r from-primary-500 to-blue-800 bg-clip-text text-transparent">StaxTech</span>
                 </a>
                 <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:ring-2 hover:ring-primary-500 transition-all" aria-label="Toggle theme mode">
                     <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464a1 1 0 10-1.414 1.414l.707.707a1 1 0 001.414-1.414l-.707-.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"></path></svg>
@@ -140,7 +140,7 @@
             
             <div class="mb-4">
                 <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
-                    PDF to Word <span class="bg-gradient-to-r from-primary-500 to-indigo-500 bg-clip-text text-transparent">Offline Converter</span>
+                    PDF to Word <span class="bg-gradient-to-r from-primary-500 to-blue-700 bg-clip-text text-transparent">Offline Converter</span>
                 </h1>
                 <p class="text-slate-500 dark:text-slate-400 text-sm sm:text-base">
                     Convert portable documents into editable DOC formats without cloud processing. All page characters and structured tables are extracted in your temporary browser cache.
@@ -199,7 +199,7 @@
                     </div>
 
                     <div class="flex items-center justify-end">
-                        <button id="convert-trigger-btn" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-primary-500 to-indigo-600 hover:from-primary-600 hover:to-indigo-700 text-white rounded-2xl font-bold shadow-lg shadow-primary-500/25 dark:shadow-none transition-all flex items-center justify-center space-x-2">
+                        <button id="convert-trigger-btn" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-primary-500 to-blue-800 hover:from-primary-600 hover:to-indigo-700 text-white rounded-2xl font-bold shadow-lg shadow-primary-500/25 dark:shadow-none transition-all flex items-center justify-center space-x-2">
                             <span>Convert to Word</span>
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0019 16V8a1 1 0 00-1.6-.8l-5.334 4z"></path></svg>
                         </button>
@@ -314,7 +314,7 @@
             </div>
 
             <!-- Privacy sandbox badge -->
-            <div class="p-5 bg-gradient-to-br from-primary-50 to-indigo-50 dark:from-slate-950 dark:to-slate-900 border border-primary-500/10 rounded-3xl space-y-2">
+            <div class="p-5 bg-gradient-to-br from-primary-50 to-blue-50 dark:from-slate-950 dark:to-slate-900 border border-primary-500/10 rounded-3xl space-y-2">
                 <span class="text-xl">🛡️</span>
                 <p class="text-xs font-bold">Absolute Sandbox Security</p>
                 <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -348,8 +348,7 @@
             { title: "Split PDF", url: "split.html" },
             { title: "Compress PDF", url: "compress.html" },
             { title: "PDF to Word", url: "pdf-to-word.html" },
-            { title: "Word to PDF", url: "word-to-pdf.html" },
-            { title: "Age Calculator", url: "../calculator/age.html" }
+            { title: "Word to PDF", url: "word-to-pdf.html" }
         ];
 
         // Specify URL worker path for PDF.js processing engine safely
@@ -586,7 +585,7 @@
                     // Map layouts based on preset choice
                     if (extractionMode === 'text') {
                         // High quality document structure
-                        outputTextBuilder += `<h2 style="font-family:'Arial',sans-serif;color:#0ea5e9;border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin-top:20px;">Page ${pageIndex} of ${totalPages}</h2>`;
+                        outputTextBuilder += `<h2 style="font-family:'Arial',sans-serif;color:#1b4fd0;border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin-top:20px;">Page ${pageIndex} of ${totalPages}</h2>`;
                         pageLines.forEach(line => {
                             if(line.trim() !== "") {
                                 outputTextBuilder += `<p style="font-family:'Calibri',sans-serif;font-size:11pt;line-height:1.5;margin-bottom:10px;text-align:justify;color:#334155;">${line}</p>`;
